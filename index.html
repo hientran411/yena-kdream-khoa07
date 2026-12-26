@@ -1210,7 +1210,7 @@
      * 3. SHOW_DEMO_NOTICE: Đổi thành false sau khi KDream duyệt thông tin thật của 8 giảng viên.
      */
     window.YENA_CONFIG = {
-      GOOGLE_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyygdpZR2PIASLX9Fb9W0EGjmAdjGOfqHXaXYKzfe0uwxSc7Pr-zTOCd0e0F40mgl1b/exec',
+      GOOGLE_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyIyfksDYnFJCYg7L6qDH8dgwOyZAC0SCiJF9ExbD--rm_sem1I5w0gAj3tfgUm/exec',
       ASSET_BASE_URL: 'https://hientran411.github.io/yena-kdream-khoa07/',
       SHOW_DEMO_NOTICE: true,
       EARLY_BIRD_DEADLINE_ISO: '2027-01-15T00:00:00+07:00',
@@ -2317,6 +2317,7 @@
           // Use text/plain to avoid CORS preflight failures on Google Apps Script Web App
           const res = await fetch(cfg.GOOGLE_SCRIPT_URL, {
             method: 'POST',
+            redirect: 'follow',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload),
           });
